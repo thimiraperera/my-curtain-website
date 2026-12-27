@@ -33,7 +33,9 @@ RewriteRule ^(\.git|README\.md) - [R=404,L]
 
 # Send texts compressed
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/xml image/svg+xml
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/xml image/svg+xml
+  </IfModule>
 </IfModule>
 
 # Browsers keep images and fonts for a month, styles and scripts for a day
