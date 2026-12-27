@@ -140,6 +140,10 @@
   font-size: 24px;
 }
 
+.photo-title {
+  font: inherit;
+}
+
 .photo:hover .photo-cover,
 .photo:focus-visible .photo-cover {
   opacity: 1;

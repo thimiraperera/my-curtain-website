@@ -109,6 +109,21 @@ textarea.form-field {
   resize: vertical;
 }
 
+.form-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  font-size: var(--small-size);
+  line-height: 1.5;
+}
+
+.form-consent input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+}
+
 
 /* Laptop: 1366px to 1025px */
 @media (max-width: 1366px) and (min-width: 1025px) {

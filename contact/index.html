@@ -80,7 +80,7 @@
   <header class="site-header">
     <div class="container header-row">
       <a class="header-logo" href="../">
-        <img src="../assets/images/logo.webp" alt="MY Curtain &amp; Blinds" width="480" height="205">
+        <img src="../assets/images/logo.webp" alt="MY Curtain &amp; Blinds logo" width="480" height="205">
       </a>
 
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
@@ -161,6 +161,11 @@
           <label class="visually-hidden" for="message">Your request</label>
           <textarea class="form-field" id="message" name="message" placeholder="Specify your request"></textarea>
 
+          <label class="form-consent">
+            <input type="checkbox" name="consent" value="yes" required>
+            By submitting this form, I agree to the information entered being used strictly within the framework of my request. *
+          </label>
+
           <button class="button" type="submit">Send Message</button>
         </form>
       </div>
@@ -180,7 +185,7 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div class="footer-about">
-        <img src="../assets/images/logo.webp" alt="MY Curtain &amp; Blinds" width="480" height="205" loading="lazy">
+        <img src="../assets/images/logo.webp" alt="MY Curtain &amp; Blinds logo" width="480" height="205" loading="lazy">
         <p>Experts in custom curtains, blinds, plantation shutters, and security screens. Proudly serving Melbourne with tailored window solutions, quality materials, and friendly service from our Springvale showroom.</p>
       </div>
 
@@ -230,6 +235,8 @@
         "description": "Contact MY Curtain & Blinds for a free measure & quote. Call 1300 218 311 or visit our Springvale showroom in Melbourne. Book your appointment today.",
         "isPartOf": { "@id": "https://www.mycurtain.com.au/#website" },
         "primaryImageOfPage": { "@id": "https://www.mycurtain.com.au/contact/#primaryimage" },
+        "image": { "@id": "https://www.mycurtain.com.au/contact/#primaryimage" },
+        "thumbnailUrl": "https://www.mycurtain.com.au/assets/images/share-image.webp",
         "breadcrumb": { "@id": "https://www.mycurtain.com.au/contact/#breadcrumb" },
         "datePublished": "2025-07-21T02:53:59+00:00",
         "dateModified": "2026-12-27T00:00:00+00:00",
@@ -240,8 +247,10 @@
         "@type": "ImageObject",
         "@id": "https://www.mycurtain.com.au/contact/#primaryimage",
         "url": "https://www.mycurtain.com.au/assets/images/share-image.webp",
+        "contentUrl": "https://www.mycurtain.com.au/assets/images/share-image.webp",
         "width": 1200,
-        "height": 628
+        "height": 628,
+        "inLanguage": "en-US"
       },
       {
         "@type": "BreadcrumbList",
@@ -266,11 +275,15 @@
         "url": "https://www.mycurtain.com.au/",
         "logo": {
           "@type": "ImageObject",
+          "@id": "https://www.mycurtain.com.au/#logo",
           "url": "https://www.mycurtain.com.au/assets/images/logo.webp",
+          "contentUrl": "https://www.mycurtain.com.au/assets/images/logo.webp",
           "width": 480,
           "height": 205,
-          "caption": "MY Curtain & Blinds"
+          "caption": "MY Curtain & Blinds",
+          "inLanguage": "en-US"
         },
+        "image": { "@id": "https://www.mycurtain.com.au/#logo" },
         "sameAs": [
           "https://www.facebook.com/MYCRTN",
           "https://www.instagram.com/mycurtain_blinds/"

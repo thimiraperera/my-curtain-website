@@ -33,7 +33,7 @@ function loadPhotos(number) {
     if (largePhoto.src) return;
 
     // The small photo shows until the large one is there
-    largePhoto.style.backgroundImage = `url("${photo.querySelector('img').src}")`;
+    largePhoto.style.backgroundImage = `url("${photo.querySelector('img').srcset}")`;
     largePhoto.src = photo.href;
   });
 }

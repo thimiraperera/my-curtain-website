@@ -80,7 +80,7 @@
   <header class="site-header">
     <div class="container header-row">
       <a class="header-logo" href="../">
-        <img src="../assets/images/logo.webp" alt="MY Curtain &amp; Blinds" width="480" height="205">
+        <img src="../assets/images/logo.webp" alt="MY Curtain &amp; Blinds logo" width="480" height="205">
       </a>
 
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
@@ -143,35 +143,35 @@
       <ul class="container gallery-cards">
         <li class="reveal">
           <a class="gallery-card" href="../gallery/curtains/">
-            <div class="gallery-card-photo"><img src="../assets/images/gallery/curtains/small/leather-lounge-curtains.webp" alt="Living room with leather sofas, brown curtains and white sheers" width="560" height="420"></div>
+            <div class="gallery-card-photo"><img src="../assets/images/gallery/curtains/leather-lounge-curtains.webp" srcset="../assets/images/gallery/curtains/small/leather-lounge-curtains.webp" alt="Living room with leather sofas, brown curtains and white sheers" width="1440" height="1080"></div>
             <h2>Curtains</h2>
             <p>Custom fabrics from blackout to sheer, tailored for Melbourne’s architecture. Motorised tracks available.</p>
           </a>
         </li>
         <li class="reveal">
           <a class="gallery-card" href="../gallery/plantation-shutters/">
-            <div class="gallery-card-photo"><img src="../assets/images/gallery/plantation-shutters/small/dining-bifold-shutters.webp" alt="Bright dining room with white plantation shutters and an arched mirror" width="560" height="420"></div>
+            <div class="gallery-card-photo"><img src="../assets/images/gallery/plantation-shutters/dining-bifold-shutters.webp" srcset="../assets/images/gallery/plantation-shutters/small/dining-bifold-shutters.webp" alt="Bright dining room with white plantation shutters and an arched mirror" width="1440" height="1080"></div>
             <h2>Plantation Shutters</h2>
             <p>UV-resistant hardwood or polymers with adjustable louvers. Ideal for bayside humidity and heritage homes.</p>
           </a>
         </li>
         <li class="reveal">
           <a class="gallery-card" href="../gallery/roller-blinds/">
-            <div class="gallery-card-photo"><img src="../assets/images/gallery/roller-blinds/small/pendant-room-blinds.webp" alt="Room with roller blinds, floating shelves and a round pendant light" width="560" height="420"></div>
+            <div class="gallery-card-photo"><img src="../assets/images/gallery/roller-blinds/pendant-room-blinds.webp" srcset="../assets/images/gallery/roller-blinds/small/pendant-room-blinds.webp" alt="Room with roller blinds, floating shelves and a round pendant light" width="1440" height="1080"></div>
             <h2>Roller Blinds</h2>
             <p>Blockout, sunscreen, or dual fabric systems. Child-safe chain drives and top-down operation.</p>
           </a>
         </li>
         <li class="reveal">
           <a class="gallery-card" href="../gallery/security-screens/">
-            <div class="gallery-card-photo"><img src="../assets/images/gallery/security-screens/small/sliding-glass-doors.webp" alt="Sliding security screen doors opening to a timber floor room" width="560" height="748"></div>
+            <div class="gallery-card-photo"><img src="../assets/images/gallery/security-screens/sliding-glass-doors.webp" srcset="../assets/images/gallery/security-screens/small/sliding-glass-doors.webp" alt="Sliding security screen doors opening to a timber floor room" width="809" height="1080"></div>
             <h2>Security Screens</h2>
             <p>Diamond-grille marine steel resisting 150kg+ impacts. Corrosion-proof for coastal suburbs.</p>
           </a>
         </li>
         <li class="reveal">
           <a class="gallery-card" href="../gallery/sheer-curtains/">
-            <div class="gallery-card-photo"><img src="../assets/images/gallery/sheer-curtains/small/evening-dining-sheers.webp" alt="Dining area with curved sheer curtains and warm lights" width="560" height="420"></div>
+            <div class="gallery-card-photo"><img src="../assets/images/gallery/sheer-curtains/evening-dining-sheers.webp" srcset="../assets/images/gallery/sheer-curtains/small/evening-dining-sheers.webp" alt="Dining area with curved sheer curtains and warm lights" width="1440" height="1080"></div>
             <h2>Sheer Curtains</h2>
             <p>Light-filtering fabrics reducing glare while maintaining views. Hidden track systems for floating elegance.</p>
           </a>
@@ -184,7 +184,7 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div class="footer-about">
-        <img src="../assets/images/logo.webp" alt="MY Curtain &amp; Blinds" width="480" height="205" loading="lazy">
+        <img src="../assets/images/logo.webp" alt="MY Curtain &amp; Blinds logo" width="480" height="205" loading="lazy">
         <p>Experts in custom curtains, blinds, plantation shutters, and security screens. Proudly serving Melbourne with tailored window solutions, quality materials, and friendly service from our Springvale showroom.</p>
       </div>
 
@@ -234,6 +234,8 @@
         "description": "Browse the MY Curtain & Blinds gallery — real Melbourne installations of curtains, plantation shutters, roller blinds, security screens and sheer curtains.",
         "isPartOf": { "@id": "https://www.mycurtain.com.au/#website" },
         "primaryImageOfPage": { "@id": "https://www.mycurtain.com.au/gallery/#primaryimage" },
+        "image": { "@id": "https://www.mycurtain.com.au/gallery/#primaryimage" },
+        "thumbnailUrl": "https://www.mycurtain.com.au/assets/images/share-image.webp",
         "breadcrumb": { "@id": "https://www.mycurtain.com.au/gallery/#breadcrumb" },
         "datePublished": "2025-07-21T19:16:26+00:00",
         "dateModified": "2026-12-27T00:00:00+00:00",
@@ -243,8 +245,10 @@
         "@type": "ImageObject",
         "@id": "https://www.mycurtain.com.au/gallery/#primaryimage",
         "url": "https://www.mycurtain.com.au/assets/images/share-image.webp",
+        "contentUrl": "https://www.mycurtain.com.au/assets/images/share-image.webp",
         "width": 1200,
-        "height": 628
+        "height": 628,
+        "inLanguage": "en-US"
       },
       {
         "@type": "BreadcrumbList",
@@ -269,11 +273,15 @@
         "url": "https://www.mycurtain.com.au/",
         "logo": {
           "@type": "ImageObject",
+          "@id": "https://www.mycurtain.com.au/#logo",
           "url": "https://www.mycurtain.com.au/assets/images/logo.webp",
+          "contentUrl": "https://www.mycurtain.com.au/assets/images/logo.webp",
           "width": 480,
           "height": 205,
-          "caption": "MY Curtain & Blinds"
+          "caption": "MY Curtain & Blinds",
+          "inLanguage": "en-US"
         },
+        "image": { "@id": "https://www.mycurtain.com.au/#logo" },
         "sameAs": [
           "https://www.facebook.com/MYCRTN",
           "https://www.instagram.com/mycurtain_blinds/"
