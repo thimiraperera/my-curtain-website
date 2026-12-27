@@ -1,0 +1,357 @@
+/* ==========================================================
+   TOP BAR, HEADER AND MENU
+   ========================================================== */
+
+
+/* ---------- Top bar (full width) ---------- */
+
+.top-bar {
+  background: var(--primary);
+  color: var(--white);
+  font-size: var(--small-size);
+}
+
+.top-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 42px;
+}
+
+.top-bar-list {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.top-bar a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+  white-space: nowrap;
+}
+
+.top-bar a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.top-bar :focus-visible {
+  outline-color: var(--white);
+}
+
+
+/* ---------- Header (full width, stays on top) ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  box-shadow: 0 4px 16px var(--shadow-light), 0 8px 32px var(--shadow-light);
+  view-transition-name: site-header;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 108px;
+}
+
+.header-logo img {
+  width: 160px;
+}
+
+
+/* ---------- Menu ---------- */
+
+.menu-list {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menu-item > a {
+  position: relative;
+  padding-block: 8px;
+  font-weight: 500;
+}
+
+/* Line under the menu item */
+.menu-item > a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--smooth);
+}
+
+.menu-item > a:hover::after,
+.menu-item > a.active::after {
+  transform: scaleX(1);
+}
+
+.submenu-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 40px;
+  margin-right: -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+}
+
+.submenu-button .icon {
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 270px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 10px 30px var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.submenu a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.submenu a:hover,
+.submenu a[aria-current="page"] {
+  background: var(--light-grey);
+  color: var(--primary-text);
+}
+
+/* Burger button, only shown on tablet and mobile */
+.menu-button {
+  display: none;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border: 0;
+  background: none;
+}
+
+.menu-button span {
+  display: block;
+  height: 2px;
+  margin-block: 5px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ---------- Desktop and laptop: the sub menu opens on hover ---------- */
+
+@media (min-width: 1025px) {
+  .menu-item:hover .submenu,
+  .menu-item:focus-within .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .menu-item:hover .submenu-button .icon {
+    transform: rotate(-90deg);
+  }
+}
+
+
+/* Laptop: 1366px to 1025px */
+@media (max-width: 1366px) and (min-width: 1025px) {
+  .header-row {
+    min-height: 96px;
+  }
+
+  .header-logo img {
+    width: 150px;
+  }
+
+  .menu-list {
+    gap: 28px;
+  }
+}
+
+
+/* ---------- Tablet and mobile: the menu opens with the burger button ---------- */
+
+@media (max-width: 1024px) {
+  .header-row {
+    min-height: 88px;
+  }
+
+  .header-logo img {
+    width: 140px;
+  }
+
+  .menu-button {
+    display: block;
+    margin-right: -12px;
+  }
+
+  .main-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    max-height: calc(100dvh - 88px);
+    padding: 8px 5% 24px;
+    overflow-y: auto;
+    border-top: 1px solid var(--line);
+    background: var(--white);
+    box-shadow: 0 20px 30px var(--shadow-light);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+
+  .main-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .menu-list {
+    display: block;
+  }
+
+  .menu-item {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu-item > a {
+    flex-grow: 1;
+    padding-block: 14px;
+  }
+
+  .menu-item > a::after {
+    display: none;
+  }
+
+  .menu-item > a.active {
+    color: var(--primary-text);
+  }
+
+  .submenu-button {
+    width: 48px;
+    height: 48px;
+    margin-right: 0;
+    font-size: 14px;
+  }
+
+  .submenu-button[aria-expanded="true"] .icon {
+    transform: rotate(-90deg);
+  }
+
+  /* The sub menu slides open: its row grows from nothing to the full height */
+  .submenu {
+    position: static;
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    transition: grid-template-rows 0.4s ease-in-out, opacity 0.4s ease, visibility 0.4s;
+  }
+
+  .submenu ul {
+    overflow: hidden;
+  }
+
+  .submenu li:last-child {
+    padding-bottom: 12px;
+  }
+
+  .submenu-button[aria-expanded="true"] + .submenu {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+
+/* Tablet: 1024px to 768px */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .top-bar-address {
+    display: none;
+  }
+}
+
+
+/* Mobile: 767px and below */
+@media (max-width: 767px) {
+  .header-row {
+    min-height: 80px;
+  }
+
+  .main-menu {
+    max-height: calc(100dvh - 80px);
+  }
+
+  .top-bar {
+    font-size: 13px;
+  }
+
+  .top-bar-row {
+    min-height: 38px;
+  }
+
+  .top-bar-list {
+    flex-grow: 1;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .top-bar-second-phone,
+  .top-bar-side {
+    display: none;
+  }
+}

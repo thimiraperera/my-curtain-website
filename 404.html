@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- This page can open at any address, so its links start from the main folder -->
+  <base href="/">
+  <script>
+    // GitHub Pages keeps the site in its own folder
+    if (location.pathname.startsWith('/my-curtain-website/')) document.querySelector('base').href = '/my-curtain-website/';
+  </script>
+
+  <!-- Search engines -->
+  <title>Page Not Found - My Curtain &amp; Blinds</title>
+  <meta name="description" content="Sorry, this page does not exist or has moved.">
+  <meta name="robots" content="noindex, follow">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6HYLTMQ2GE"></script>
+  <script>
+    // Visits count on the real domain only, not on a test address
+    window['ga-disable-G-6HYLTMQ2GE'] = !location.hostname.endsWith('mycurtain.com.au');
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-6HYLTMQ2GE');
+  </script>
+
+  <!-- Icon, fonts and styles -->
+  <link rel="icon" href="./assets/images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/global.css">
+  <link rel="stylesheet" href="./assets/css/header.css">
+  <link rel="stylesheet" href="./assets/css/footer.css">
+  <link rel="stylesheet" href="./assets/css/messages.css">
+
+  <!-- Scripts -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="./assets/js/site.js" defer></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="container top-bar-row">
+      <ul class="top-bar-list">
+        <li><a href="tel:1300218311"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#phone"></use></svg> (1300) 218 311</a></li>
+        <li class="top-bar-second-phone"><a href="tel:0416438629"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#phone"></use></svg> (0416) 438 629</a></li>
+        <li><a href="mailto:info@mycurtain.com.au"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#email"></use></svg> info@mycurtain.com.au</a></li>
+      </ul>
+      <ul class="top-bar-list top-bar-side">
+        <li class="top-bar-address"><a href="https://maps.app.goo.gl/xxo8RftRhb7whpjA7" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#map-pin"></use></svg> 16 Yiannis Ct, Springvale VIC 3171</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100065121266381" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#facebook"></use></svg></a></li>
+        <li><a href="https://www.instagram.com/mycurtain_blinds/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#instagram"></use></svg></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="header-logo" href="./">
+        <img src="./assets/images/logo.webp" alt="MY Curtain &amp; Blinds" width="480" height="205">
+      </a>
+
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-menu" id="main-menu" aria-label="Main menu">
+        <ul class="menu-list">
+          <li class="menu-item"><a href="./">Home</a></li>
+          <li class="menu-item">
+            <a href="./products/">Products</a>
+            <button class="submenu-button" type="button" aria-label="Products menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#chevron"></use></svg></button>
+            <div class="submenu">
+              <ul>
+                <li><a href="./curtain-track-together/">Curtain &amp; Track Together</a></li>
+                <li><a href="./blinds/">Blinds</a></li>
+                <li><a href="./plantation-shutters/">Plantation Shutters</a></li>
+                <li><a href="./screens/">Screens</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="menu-item">
+            <a href="./gallery/">Gallery</a>
+            <button class="submenu-button" type="button" aria-label="Gallery menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#chevron"></use></svg></button>
+            <div class="submenu">
+              <ul>
+                <li><a href="./gallery/curtains/">Curtains</a></li>
+                <li><a href="./gallery/roller-blinds/">Roller Blinds</a></li>
+                <li><a href="./gallery/sheer-curtains/">Sheer Curtains</a></li>
+                <li><a href="./gallery/plantation-shutters/">Plantation Shutters</a></li>
+                <li><a href="./gallery/security-screens/">Security Screens</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="menu-item"><a href="./about/">About Us</a></li>
+          <li class="menu-item"><a href="./contact/">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Page not found -->
+    <section class="container message-page">
+      <p class="not-found-number">404</p>
+      <h1>Page Not Found</h1>
+      <p>Sorry, this page does not exist or has moved. These links will help you find your way.</p>
+      <div class="button-row">
+        <a class="button" href="./">Go to Homepage</a>
+        <a class="button button-outline" href="./products/">View Products</a>
+        <a class="button button-outline" href="./contact/">Contact Us</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-about">
+        <img src="./assets/images/logo.webp" alt="MY Curtain &amp; Blinds" width="480" height="205" loading="lazy">
+        <p>Experts in custom curtains, blinds, plantation shutters, and security screens. Proudly serving Melbourne with tailored window solutions, quality materials, and friendly service from our Springvale showroom.</p>
+      </div>
+
+      <nav aria-label="Quick links">
+        <h2 class="footer-title">Quick Links</h2>
+        <ul class="footer-list">
+          <li><a href="./">Home</a></li>
+          <li><a href="./products/">Products</a></li>
+          <li><a href="./gallery/">Gallery</a></li>
+          <li><a href="./about/">About Us</a></li>
+          <li><a href="./contact/">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-title">Contact Info</h2>
+        <ul class="footer-list">
+          <li><a href="tel:1300218311"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#phone"></use></svg> (1300) 218 311</a></li>
+          <li><a href="tel:0416438629"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#phone"></use></svg> (0416) 438 629</a></li>
+          <li><a href="mailto:info@mycurtain.com.au"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#email"></use></svg> info@mycurtain.com.au</a></li>
+          <li><a href="https://maps.app.goo.gl/xxo8RftRhb7whpjA7" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#map-pin"></use></svg> 16 Yiannis Ct, Springvale VIC 3171, Australia</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-row">
+        <p><a href="https://www.blinq.com.au" target="_blank" rel="noopener">BlinQ®</a> Software is a registered trademark. © <span class="footer-year">2026</span> New Multimedia Pvt Ltd. All rights reserved.</p>
+        <ul class="social-list">
+          <li><a class="social-link" href="https://www.facebook.com/profile.php?id=100065121266381" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#facebook"></use></svg></a></li>
+          <li><a class="social-link" href="https://www.instagram.com/mycurtain_blinds/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="./assets/images/icons.svg#instagram"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

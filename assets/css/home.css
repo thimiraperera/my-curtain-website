@@ -1,0 +1,588 @@
+/* ==========================================================
+   HOME PAGE
+
+   1. Hero
+   2. Four steps
+   3. Sliders (products and customers)
+   4. Questions and answers
+   ========================================================== */
+
+
+/* ---------- 1. Hero ---------- */
+
+.hero {
+  padding-block: 60px;
+}
+
+.hero-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero h1 {
+  font-size: var(--hero-size);
+  font-weight: 600;
+}
+
+.hero-cards {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.hero-card {
+  width: clamp(190px, 14.5vw, 280px);
+  aspect-ratio: 220 / 308;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--light-grey);
+  transition: background 0.4s ease;
+}
+
+.hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--smooth);
+}
+
+.hero-card:hover {
+  background: var(--primary);
+}
+
+.hero-card:hover img {
+  transform: scale(0.9);
+}
+
+.hero-line {
+  margin-block: 22px;
+  font-size: var(--h6-size);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* Entrance when the page opens */
+.hero-text > * {
+  animation: rise 0.9s var(--smooth) backwards;
+}
+
+.hero-text > :nth-child(2) { animation-delay: 0.1s; }
+.hero-text > :nth-child(3) { animation-delay: 0.2s; }
+.hero-text > :nth-child(4) { animation-delay: 0.3s; }
+
+/* Product switcher: large photo with four small buttons */
+.switcher {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+  animation: rise 0.9s var(--smooth) 0.2s backwards;
+}
+
+.switcher-photos {
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+}
+
+/* All photos share one place, only the active one is visible */
+.switcher-photo {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 604px;
+  scale: 1.3;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.switcher-photo.is-active {
+  opacity: 1;
+}
+
+.switcher-buttons {
+  display: grid;
+  gap: 12px;
+}
+
+.switcher-button {
+  width: clamp(130px, 11vw, 210px);
+  aspect-ratio: 177 / 136;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--light-grey);
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.switcher-button img {
+  height: 100%;
+  margin-inline: auto;
+}
+
+.switcher-button:hover {
+  transform: translateY(-3px);
+}
+
+.switcher-button[aria-pressed="true"] {
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+
+/* ---------- 2. Four steps ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.step-icon {
+  display: grid;
+  place-items: center;
+  width: 165px;
+  height: 165px;
+  margin-bottom: 24px;
+  padding: 25px;
+  border-radius: 30px;
+  background: var(--white);
+  box-shadow: 5px 5px 40px var(--shadow);
+  transition: transform 0.6s var(--smooth);
+}
+
+.step-icon img {
+  width: 100%;
+  max-height: 100%;
+}
+
+.step:hover .step-icon {
+  transform: translateY(-8px);
+}
+
+.step h3 {
+  font-size: var(--h5-size);
+}
+
+.step p {
+  max-width: 360px;
+  margin-top: 10px;
+  font-size: var(--small-size);
+  font-weight: 300;
+}
+
+
+/* ---------- 3. Sliders ---------- */
+
+.slider {
+  position: relative;
+}
+
+.slider-button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 4px 16px var(--shadow);
+  color: var(--primary);
+  font-size: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.slider-button:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.slider-previous {
+  left: -24px;
+}
+
+.slider-previous .icon {
+  transform: scaleX(-1);
+}
+
+.slider-next {
+  right: -24px;
+}
+
+/* Product slides */
+.product-slider .slider-track {
+  border-radius: 40px;
+  background: var(--light-grey);
+}
+
+.product-slide {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 518px;
+  padding: 30px 60px;
+}
+
+.product-slide .small-title {
+  margin-block: 4px 16px;
+}
+
+.product-slide p:not(.small-title) {
+  max-width: 700px;
+}
+
+.product-slide .button {
+  margin-top: 28px;
+}
+
+.product-slide img {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+/* Customer cards */
+.customer-slider .slider-track {
+  gap: 32px;
+  padding: 10px 10px 30px;
+  scroll-padding-inline: 10px;
+}
+
+.customer-slider .slider-track > * {
+  flex-basis: calc((100% - 64px) / 3);
+}
+
+.customer-card {
+  padding: 30px 32px;
+  border-radius: var(--radius);
+  background: var(--light-grey);
+  box-shadow: 0 6px 16px var(--shadow-light);
+}
+
+.customer-person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.customer-person img {
+  width: 70px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.customer-person h3 {
+  font-size: var(--h6-size);
+}
+
+.customer-person p {
+  color: var(--primary-text);
+  font-size: var(--small-size);
+}
+
+.customer-card blockquote {
+  margin: 0;
+}
+
+
+/* ---------- 4. Questions and answers ---------- */
+
+.faq {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.faq-words p:last-child {
+  max-width: 560px;
+  margin-top: 12px;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 24px;
+  border: 0;
+  border-bottom: 2px solid var(--light-grey);
+  border-radius: 6px;
+  background: none;
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.4s ease;
+}
+
+.faq-question:hover,
+.faq-question[aria-expanded="true"] {
+  background: var(--light-grey);
+}
+
+/* Plus sign that turns into a minus when open */
+.faq-question::after {
+  content: "";
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 14px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 3px 14px no-repeat;
+  transition: background-size 0.4s ease, transform 0.4s ease;
+}
+
+.faq-question[aria-expanded="true"]::after {
+  background-size: 14px 3px, 3px 0;
+  transform: rotate(180deg);
+}
+
+/* The answer slides open: its row grows from nothing to the full height */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding: 16px 24px;
+  transition: grid-template-rows 0.5s ease-in-out, padding 0.5s ease-in-out, opacity 0.5s ease, visibility 0.5s;
+}
+
+.faq-answer p {
+  overflow: hidden;
+}
+
+.js .faq-question[aria-expanded="false"] + .faq-answer {
+  grid-template-rows: 0fr;
+  padding-block: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+/* Laptop: 1366px to 1025px */
+@media (max-width: 1366px) and (min-width: 1025px) {
+  .hero-card {
+    width: clamp(160px, 16vw, 210px);
+  }
+
+  .switcher {
+    gap: 24px;
+  }
+
+  .steps {
+    gap: 24px;
+  }
+
+  .step-icon {
+    width: 140px;
+    height: 140px;
+  }
+
+  .product-slide {
+    min-height: 440px;
+  }
+
+  .product-slide img {
+    max-width: 400px;
+  }
+
+  .customer-slider .slider-track {
+    gap: 24px;
+  }
+
+  .customer-slider .slider-track > * {
+    flex-basis: calc((100% - 48px) / 3);
+  }
+}
+
+
+/* Tablet and mobile */
+@media (max-width: 1024px) {
+  .hero .button-row {
+    gap: 10px;
+  }
+
+  .hero .button {
+    padding-inline: 16px;
+  }
+
+  /* The small photos stand in a row below the large one */
+  .switcher {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .switcher-buttons {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .switcher-button {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+  }
+
+  .slider-button {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    font-size: 18px;
+  }
+}
+
+
+/* Tablet: 1024px to 768px */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .hero-row {
+    gap: 24px;
+  }
+
+  .hero-cards {
+    gap: 14px;
+  }
+
+  .hero-card {
+    width: calc(50% - 7px);
+    max-width: 190px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 30px;
+  }
+
+  .step-icon {
+    width: 130px;
+    height: 130px;
+  }
+
+  .product-slide {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    min-height: 400px;
+    padding-inline: 48px;
+  }
+
+  .slider-previous {
+    left: -20px;
+  }
+
+  .slider-next {
+    right: -20px;
+  }
+
+  .customer-slider .slider-track {
+    gap: 20px;
+  }
+
+  .customer-slider .slider-track > * {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+
+  .faq {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Mobile: 767px and below */
+@media (max-width: 767px) {
+  .hero {
+    padding-block: 36px 50px;
+  }
+
+  .hero-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cards {
+    gap: 14px;
+  }
+
+  .hero-card {
+    width: calc(50% - 7px);
+  }
+
+  .switcher-photo {
+    max-width: 340px;
+  }
+
+  /* Icon on the left, text on the right */
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 20px;
+  }
+
+  .step-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0;
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .product-slider .slider-track {
+    border-radius: 28px;
+  }
+
+  .product-slide {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 16px;
+    min-height: 0;
+    padding: 24px 30px 36px;
+  }
+
+  .product-slide img {
+    order: -1;
+    max-width: 260px;
+  }
+
+  /* Arrows beside the photo, not beside the text */
+  .product-slider .slider-button {
+    top: 170px;
+  }
+
+  .slider-previous {
+    left: -14px;
+  }
+
+  .slider-next {
+    right: -14px;
+  }
+
+  .customer-slider .slider-track {
+    gap: 20px;
+  }
+
+  .customer-slider .slider-track > * {
+    flex-basis: 100%;
+  }
+
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .faq-question,
+  .faq-answer {
+    padding-inline: 14px;
+  }
+}

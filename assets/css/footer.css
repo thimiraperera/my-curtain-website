@@ -1,0 +1,139 @@
+/* ==========================================================
+   FOOTER (full width)
+   ========================================================== */
+
+.site-footer {
+  background: var(--light-grey);
+}
+
+.footer-row {
+  display: grid;
+  grid-template-columns: 4fr 3fr 3fr;
+  gap: 40px;
+  padding-block: 40px;
+}
+
+.footer-about img {
+  width: 250px;
+}
+
+.footer-about p {
+  max-width: 400px;
+  margin-top: 16px;
+  font-size: var(--small-size);
+  font-weight: 300;
+}
+
+.footer-title {
+  margin-bottom: 18px;
+  font-size: var(--h5-size);
+}
+
+.footer-list {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.footer-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-block: 2px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-list a:hover {
+  transform: translateX(4px);
+}
+
+.footer-list .icon {
+  font-size: 14px;
+}
+
+
+/* ---------- Lower bar ---------- */
+
+.footer-bottom {
+  background: var(--white);
+  font-size: var(--small-size);
+  font-weight: 300;
+}
+
+.footer-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 10px;
+}
+
+.footer-bottom p a {
+  color: var(--primary-text);
+  font-weight: 400;
+}
+
+
+/* ---------- Round social icons (also used on other pages) ---------- */
+
+.social-list {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 16px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.social-link:hover {
+  background: var(--primary-dark);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+
+/* Tablet: 1024px to 768px */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .footer-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-about {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .footer-about p {
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
+
+/* Mobile: 767px and below */
+@media (max-width: 767px) {
+  .footer-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-about img {
+    width: 200px;
+  }
+
+  .footer-bottom-row {
+    flex-direction: column;
+    padding-block: 16px;
+    text-align: center;
+  }
+}

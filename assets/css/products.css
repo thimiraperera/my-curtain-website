@@ -1,0 +1,110 @@
+/* ==========================================================
+   PRODUCTS PAGE
+   ========================================================== */
+
+.products {
+  padding-block: 40px;
+}
+
+
+/* ---------- Filter buttons ---------- */
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.filter-buttons .button[aria-pressed="false"] {
+  background: var(--white);
+  color: var(--primary-text);
+}
+
+.filter-buttons .button[aria-pressed="false"]:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+
+/* ---------- Product cards ---------- */
+
+.product-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--shadow-light);
+  border-radius: 16px;
+  background: var(--white);
+  transition: transform 0.5s var(--smooth), box-shadow 0.5s var(--smooth);
+}
+
+.product-card:hover {
+  color: var(--text);
+  box-shadow: 0 8px 32px var(--shadow);
+  transform: translateY(-6px);
+}
+
+.product-card-photo {
+  aspect-ratio: 640 / 398;
+  overflow: hidden;
+}
+
+.product-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.1);
+}
+
+.product-card-text {
+  padding: 16px 24px 24px;
+}
+
+.product-card-text h2 {
+  margin-bottom: 8px;
+  font-size: var(--h5-size);
+}
+
+
+/* Tablet: 1024px to 768px */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .product-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+
+/* Mobile: 767px and below */
+@media (max-width: 767px) {
+  .products {
+    padding-block: 28px;
+  }
+
+  .filter-buttons {
+    gap: 10px;
+  }
+
+  .filter-buttons .button {
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+
+  /* One card in a row, two on wide phones */
+  .product-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+  }
+}

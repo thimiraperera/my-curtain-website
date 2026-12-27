@@ -1,0 +1,225 @@
+/* ==========================================================
+   REUSABLE BLOCKS
+   Copy a block's HTML to any page and it looks the same.
+
+   1. Page title and breadcrumb
+   2. Photo and text side by side
+   3. Feature cards
+   4. BlinQ iWidget container
+   5. Sliding row
+   ========================================================== */
+
+
+/* ---------- 1. Page title and breadcrumb ---------- */
+
+.page-title {
+  padding-top: 20px;
+}
+
+.page-title .container {
+  padding-block: 10px 12px;
+  border-bottom: 2px solid var(--line);
+  text-align: center;
+}
+
+.page-title h1 {
+  font-size: var(--h3-size);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+/* Small arrow between the links */
+.breadcrumb li + li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 14px 0 10px;
+  border: solid var(--primary);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+
+/* ---------- 2. Photo and text side by side ---------- */
+
+.photo-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 628 / 400;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--smooth);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.05);
+}
+
+/* Soft white line inside the photo */
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 4px solid var(--white-glass);
+  border-radius: calc(var(--radius) - 2px);
+  pointer-events: none;
+}
+
+.photo-text-words p:not(.small-title) {
+  max-width: 720px;
+  margin-top: 10px;
+}
+
+.photo-text-words .button-row {
+  margin-top: 24px;
+}
+
+
+/* ---------- 3. Feature cards ---------- */
+
+.feature-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.feature-card {
+  flex: 1 1 0;
+  padding: 30px 20px;
+  border: 2px solid var(--light-grey);
+  border-radius: var(--radius);
+  background: var(--light-grey);
+  box-shadow: 0 2px 8px var(--shadow);
+  text-align: center;
+  transition: background 0.3s ease, transform 0.5s var(--smooth), box-shadow 0.5s var(--smooth);
+}
+
+.feature-card:hover {
+  background: var(--white);
+  box-shadow: 0 8px 32px var(--shadow);
+  transform: translateY(-6px);
+}
+
+.feature-card h3 {
+  font-size: var(--h5-size);
+}
+
+.feature-card p {
+  margin-top: 10px;
+  font-size: var(--small-size);
+  font-weight: 300;
+}
+
+.feature-card strong {
+  font-weight: 600;
+}
+
+
+/* ---------- 4. BlinQ iWidget container ---------- */
+
+.widget-box {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  min-height: 320px;
+  padding: 40px 20px;
+  border: 2px dashed var(--primary);
+  border-radius: var(--radius);
+  background: var(--light-grey);
+  text-align: center;
+}
+
+.widget-box h2 {
+  font-size: var(--h4-size);
+}
+
+
+/* ---------- 5. Sliding row ---------- */
+
+/* Its parts stand side by side. Swiping or the arrow buttons slide them. */
+.slider-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slider-track > * {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+
+/* Laptop: 1366px to 1025px */
+@media (max-width: 1366px) and (min-width: 1025px) {
+  .feature-cards {
+    gap: 20px;
+  }
+}
+
+
+/* Tablet: 1024px to 768px */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .photo-text {
+    gap: 30px;
+  }
+
+  .photo-frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  .feature-cards {
+    gap: 20px;
+  }
+
+  .feature-card {
+    flex-basis: calc(50% - 10px);
+  }
+}
+
+
+/* Mobile: 767px and below */
+@media (max-width: 767px) {
+  .photo-text {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* The photo always comes first */
+  .photo-frame {
+    order: -1;
+  }
+
+  .feature-cards {
+    gap: 16px;
+  }
+
+  .feature-card {
+    flex-basis: 100%;
+    padding: 24px 20px;
+  }
+}

@@ -1,0 +1,170 @@
+/* ==========================================================
+   ABOUT PAGE
+   ========================================================== */
+
+
+/* ---------- Large photo with the glass card ---------- */
+
+.about-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 816px;
+  padding-block: 60px;
+}
+
+.about-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* White fade from the left and at the bottom */
+.about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, transparent 80%, var(--white)),
+    linear-gradient(to right, color-mix(in srgb, var(--white) 90%, transparent), transparent);
+}
+
+.about-card {
+  z-index: 2;
+}
+
+.about-card-glass {
+  width: 40%;
+  min-width: 480px;
+  padding: 30px 24px;
+  border: 2px solid color-mix(in srgb, var(--white) 80%, transparent);
+  border-radius: var(--radius);
+  background: var(--white-glass);
+  backdrop-filter: blur(10px);
+  animation: rise 0.9s var(--smooth) backwards;
+}
+
+.about-card-glass h1 {
+  font-size: var(--h3-size);
+}
+
+.about-card-glass .breadcrumb ol {
+  justify-content: flex-start;
+  margin-block: 10px;
+}
+
+.about-card-glass p + p {
+  margin-top: 14px;
+}
+
+
+/* ---------- Reasons (feature cards without a background) ---------- */
+
+.reasons {
+  padding-block: 20px 40px;
+}
+
+.reasons .feature-cards {
+  gap: 20px;
+}
+
+.reasons .feature-card {
+  border-color: transparent;
+  background: var(--white);
+  box-shadow: none;
+}
+
+.reasons .feature-card:hover {
+  background: var(--light-grey);
+}
+
+.reasons .feature-card h2 {
+  font-size: var(--h4-size);
+}
+
+.reasons .feature-card p {
+  font-size: var(--text-size);
+  font-weight: 400;
+}
+
+
+/* ---------- Our promise ---------- */
+
+.promise {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding-block: 40px 60px;
+  background: linear-gradient(var(--white), var(--light-grey));
+  text-align: center;
+}
+
+/* Coloured line that fades out */
+.fade-line {
+  width: 90%;
+  max-width: 576px;
+  height: 7px;
+  border-radius: var(--radius);
+  background: linear-gradient(to right, var(--primary), transparent);
+}
+
+.promise-logo {
+  width: 350px;
+}
+
+.promise-quote {
+  width: 90%;
+  font-family: var(--quote-font);
+  font-size: var(--h3-size);
+  line-height: 1.2;
+}
+
+.promise-text {
+  width: 90%;
+  max-width: 720px;
+}
+
+
+/* Laptop: 1366px to 1025px */
+@media (max-width: 1366px) and (min-width: 1025px) {
+  .about-hero {
+    min-height: 660px;
+  }
+}
+
+
+/* Tablet: 1024px to 768px */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .about-hero {
+    min-height: 620px;
+  }
+
+  .about-card-glass {
+    width: 60%;
+    min-width: 0;
+  }
+}
+
+
+/* Mobile: 767px and below */
+@media (max-width: 767px) {
+  .about-hero {
+    align-items: end;
+    min-height: 0;
+    padding-block: 180px 40px;
+  }
+
+  .about-card-glass {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 18px;
+    background: color-mix(in srgb, var(--white) 65%, transparent);
+  }
+
+  .promise-logo {
+    width: 260px;
+  }
+}
