@@ -1,0 +1,273 @@
+# Settings for the web server (Apache). They are needed on the real domain, GitHub Pages does not read them.
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+AddDefaultCharset UTF-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+RewriteEngine On
+
+
+# ---------- One address for every page ----------
+
+# Leave the files for the security certificate alone
+RewriteRule ^\.well-known/ - [L]
+
+# mycurtain.com.au goes to www.mycurtain.com.au
+RewriteCond %{HTTP_HOST} ^mycurtain\.com\.au$ [NC]
+RewriteRule ^ https://www.mycurtain.com.au%{REQUEST_URI} [R=301,L]
+
+# http goes to https
+RewriteCond %{HTTP_HOST} ^www\.mycurtain\.com\.au$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.mycurtain.com.au%{REQUEST_URI} [R=301,L]
+
+# Files that visitors do not need
+RewriteRule ^(\.git|README\.md) - [R=404,L]
+
+
+# ---------- Speed ----------
+
+# Send texts compressed
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/javascript application/xml image/svg+xml
+</IfModule>
+
+# Browsers keep images and fonts for a month, styles and scripts for a day
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 month"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>
+
+
+# ---------- Old addresses ----------
+
+# Names from the WordPress site
+RewriteRule ^(index\.php|home/?)$ / [R=301,L]
+RewriteRule ^(wp-)?sitemap\.xml$ /sitemap_index.xml [R=301,L]
+
+# What exists needs no redirect
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Pages of the first website (before 2025)
+RewriteRule ^contact\.php$ /contact/ [R=301,L]
+RewriteRule ^gallery\.php$ /gallery/ [R=301,L]
+RewriteRule ^curtains?\.php$ /curtain-track-together/ [R=301,L]
+RewriteRule ^sheer-curtains\.php$ /gallery/sheer-curtains/ [R=301,L]
+RewriteRule ^roller-blinds\.php$ /blinds/ [R=301,L]
+RewriteRule ^plantation-(shutters|sheers)\.php$ /plantation-shutters/ [R=301,L]
+RewriteRule ^security-screens\.php$ /screens/ [R=301,L]
+
+
+# ---------- Old photos ----------
+# The old file, and the page WordPress made for it, lead to the new file
+
+# Site icon
+RewriteRule ^wp-content/uploads/2025/07/guy-illustration(-\d+x\d+)?\.png$ /assets/images/favicon.png [R=301,L]
+
+# Logo, sharing picture and home page
+RewriteRule ^wp-content/uploads/2025/07/header-logo(-\d+x\d+)?\.webp$ /assets/images/logo.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/05/featured-img(-\d+x\d+)?\.webp$ /assets/images/share-image.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/beige-custom-curtain-full-drop(-\d+x\d+)?\.webp$ /assets/images/home/beige-curtain.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/grey-velvet-tied-curtain(-\d+x\d+)?\.webp$ /assets/images/home/grey-tied-curtain.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/roller-blind(-\d+x\d+)?\.webp$ /assets/images/home/roller-blind.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/cassette-roller-blind(-\d+x\d+)?\.webp$ /assets/images/home/cassette-blind.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/security-screen-door(-\d+x\d+)?\.webp$ /assets/images/home/security-screen-door.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/plantation-shutter(-\d+x\d+)?\.webp$ /assets/images/home/plantation-shutter.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/curtains(-\d+x\d+)?\.webp$ /assets/images/home/layered-curtains.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/roller-blinds(-\d+x\d+)?\.webp$ /assets/images/home/dark-roller-blind.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/plantation-shutters(-\d+x\d+)?\.webp$ /assets/images/home/timber-shutters.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/security-screens(-\d+x\d+)?\.webp$ /assets/images/home/black-security-screen.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/grey-curtains-living-room(-\d+x\d+)?\.webp$ /assets/images/home/grey-lounge-curtains.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/white-plantation-shutters-bedroom(-\d+x\d+)?\.webp$ /assets/images/home/white-bedroom-shutters.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/ava-monroe(-\d+x\d+)?\.jpg$ /assets/images/customers/ava-monroe.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/emma-rosewood(-\d+x\d+)?\.jpg$ /assets/images/customers/emma-rosewood.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/ethan-harper(-\d+x\d+)?\.jpg$ /assets/images/customers/ethan-harper.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/jack-mercer(-\d+x\d+)?\.jpg$ /assets/images/customers/jack-mercer.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/liam-prescott(-\d+x\d+)?\.jpg$ /assets/images/customers/liam-prescott.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/lily-carter(-\d+x\d+)?\.jpg$ /assets/images/customers/lily-carter.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/mia-langley(-\d+x\d+)?\.jpg$ /assets/images/customers/mia-langley.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/noah-sinclair(-\d+x\d+)?\.jpg$ /assets/images/customers/noah-sinclair.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/owen-harrington(-\d+x\d+)?\.jpg$ /assets/images/customers/owen-harrington.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/sophie-aldridge(-\d+x\d+)?\.jpg$ /assets/images/customers/sophie-aldridge.webp [R=301,L]
+
+# About
+RewriteRule ^wp-content/uploads/2025/07/modern-living-room-curtains-natural-light(-\d+x\d+)?\.webp$ /assets/images/about/bright-living-room.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/professional-handshake-client-trust(-\d+x\d+)?\.webp$ /assets/images/about/client-handshake.webp [R=301,L]
+
+# Product pages
+RewriteRule ^wp-content/uploads/2026/04/double-blinds(-\d+x\d+)?\.webp$ /assets/images/products/double-blinds.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/cassette-blinds(-\d+x\d+)?\.webp$ /assets/images/products/cassette-blinds.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/plantation-shutters(-\d+x\d+)?\.webp$ /assets/images/products/plantation-shutters.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/security-screens(-\d+x\d+)?\.webp$ /assets/images/products/security-screens.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/curtains(-\d+x\d+)?\.webp$ /assets/images/products/curtains.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/sheer-curtains(-\d+x\d+)?\.webp$ /assets/images/products/sheer-curtains.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/beige-window-purple-pillows(-\d+x\d+)?\.webp$ /assets/images/products/roman-blind-lounge.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/dark-wood-dining-window(-\d+x\d+)?\.webp$ /assets/images/products/venetian-dining-room.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/modern-living-room-sectional-couch-and-tv(-\d+x\d+)?\.webp$ /assets/images/products/modern-lounge-curtains.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/beige-curtains-living-room-1(-\d+x\d+)?\.webp$ /assets/images/products/sheer-lounge-curtains.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/white-shutter-livingroom(-\d+x\d+)?\.webp$ /assets/images/products/white-lounge-shutters.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/purple-towels-and-decor(-\d+x\d+)?\.webp$ /assets/images/products/bathroom-corner-shutters.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/purple-modern-porch(-\d+x\d+)?\.webp$ /assets/images/products/porch-security-door.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/04/beige-green-living-room(-\d+x\d+)?\.webp$ /assets/images/products/lounge-sliding-screens.webp [R=301,L]
+
+# Gallery: curtains
+RewriteRule ^(wp-content/uploads/2025/07/)?window-curtains-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/grey-curtains-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-interior-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/lounge-brown-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-bed-pillows-curtains(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/daybed-neutral-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?window-drapes(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/swag-brown-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-curtains-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/floral-bedroom-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?gray-curtains-room-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/dark-grey-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?beige-curtains-room-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/beige-wall-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?recipe-easy-pasta-saucetxt(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/eyelet-grey-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-furniture-layout(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/leather-lounge-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/timber-lounge-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-interior-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/nursery-grey-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtains-living-room(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/taupe-curtains-sheers.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/bedroom-interior-design-1(-\d+x\d+)?\.webp$ /assets/images/gallery/curtains/cosy-bedroom-curtains.webp [R=301,L]
+RewriteRule ^bedroom-interior-design-2/?$ /assets/images/gallery/curtains/cosy-bedroom-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dining-room-table-chairs(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/dining-room-curtains.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/bedroom-interior-design-2(-\d+x\d+)?\.webp$ /assets/images/gallery/curtains/brown-bedroom-curtains.webp [R=301,L]
+RewriteRule ^bedroom-interior-design-3/?$ /assets/images/gallery/curtains/brown-bedroom-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-grey-curtains(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/grey-bedroom-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curved-curtains-living-room(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/curved-beige-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtains-pink-sheer-window(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/pink-corner-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtain-display-room(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/showroom-curtain-display.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtains-window-treatment-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/eyelet-taupe-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?gray-curtains-room(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/light-grey-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtains-living-room-decor(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/charcoal-lounge-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?report-analysis-toolspdf(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/sunlit-lounge-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?app-usage-analysiscsv(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/brown-corner-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-city-view-window(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/navy-bedroom-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?city-view-apartment(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/city-apartment-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?window-curtains-decor(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/navy-curtains-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtains-bedroom-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/olive-bedroom-curtains.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-window-curtains(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/curtains/brown-study-curtains.webp [R=301,L]
+
+# Gallery: roller blinds
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-blinds-chandelier(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/chandelier-room-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-city-view-window(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/city-apartment-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?report-analysis-resultspdf(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/tan-corner-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?blackout-window-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/black-blockout-blinds.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/bedroom-city-view-window-1(-\d+x\d+)?\.webp$ /assets/images/gallery/roller-blinds/bedroom-skyline-blinds.webp [R=301,L]
+RewriteRule ^bedroom-city-view-window-2/?$ /assets/images/gallery/roller-blinds/bedroom-skyline-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?empty-room-windows-shelves(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/pendant-room-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-room-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/charcoal-wall-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dining-room-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/dining-double-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?windows-blinds-balcony-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/balcony-dark-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-apartment-city-view-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/kitchen-black-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-kitchen-living-room-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/open-kitchen-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?empty-room-dark-roller-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/black-corner-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dining-room-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/rustic-dining-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-living-room-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/lounge-light-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?roller-blinds-windows(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/curved-grey-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?apartment-window-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/apartment-balcony-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?room-windows-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/beige-apartment-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-bathroom-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/bathroom-roller-blinds.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/room-windows-blinds-1(-\d+x\d+)?\.webp$ /assets/images/gallery/roller-blinds/showroom-roller-blinds.webp [R=301,L]
+RewriteRule ^room-windows-blinds-2/?$ /assets/images/gallery/roller-blinds/showroom-roller-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?empty-apartment-city-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/empty-apartment-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-apartment-living-room(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/highrise-lounge-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?high-rise-windows-city-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/curved-highrise-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?room-windows-roller-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/garden-room-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-living-room-city-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/teal-lounge-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-wardrobe-display-cabinet(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/wardrobe-room-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?kitchen-windows-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/kitchen-island-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/dark-double-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?conference-room-windows-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/boardroom-roller-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-dual-roller-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/bedroom-double-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?apartment-interior-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/family-room-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?empty-room-white-walls-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/white-room-blinds.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2025/07/living-room-interior-1(-\d+x\d+)?\.webp$ /assets/images/gallery/roller-blinds/beige-lounge-blinds.webp [R=301,L]
+RewriteRule ^living-room-interior-2/?$ /assets/images/gallery/roller-blinds/beige-lounge-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?da838ca24e2a(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/kitchen-sheer-blind.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dark-blinds-city-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/curved-dark-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?apartment-windows-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/sofa-apartment-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?window-blinds-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/park-view-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?lounge-room-windows-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/reception-roller-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-windows-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/cream-lounge-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?office-glass-partitions-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/office-grey-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?empty-room-window-blinds(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/timber-room-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?modern-bathroom-city-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/luxury-bathroom-blind.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?room-blinds-window(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/beige-corner-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?apartment-living-room-window(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/sunscreen-lounge-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-tv-area(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/roller-blinds/tv-lounge-blinds.webp [R=301,L]
+
+# Gallery: sheer curtains
+RewriteRule ^wp-content/uploads/2025/07/living-room-interior-2(-\d+x\d+)?\.webp$ /assets/images/gallery/sheer-curtains/bright-lounge-sheers.webp [R=301,L]
+RewriteRule ^living-room-interior-3/?$ /assets/images/gallery/sheer-curtains/bright-lounge-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?sheer-grommet-curtains-windows(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/eyelet-wide-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?white-curtains-windows-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/landing-white-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-gray-sofas(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/lounge-window-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?white-sheer-curtains(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/bedroom-white-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-bay-window-curtains(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/bay-window-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-sofas-curtains(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/cosy-lounge-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?room-curtains-windows(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/four-window-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?sheer-curtains-kitchen-interior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/kitchen-door-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-curtains-table-couch-layout-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/layered-dining-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtain-divider-office-space-design-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/office-divider-curtain.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?room-with-white-curtains-sunlight-windowsjpg(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/sunlit-room-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dining-room-with-table-and-chairs-curtains-and-art(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/modern-dining-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-with-curtains-couch-tv-floor(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/sofa-room-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-interior-design-tv(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/tv-room-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?room-with-sunlight-and-curtains-1(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/empty-apartment-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-interior-curtains-dining-table-sofa-01(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/evening-dining-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?empty-room-with-curtains(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/timber-floor-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?sheer-curtains-bedroom-window-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/bedroom-corner-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtains-interior-design-window-light-sheer-drapes-wooden-floor-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/sheers-over-blinds.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?sheer-curtains-dining-room-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/corner-dining-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtain-and-blind-store-interior-design-image-one-shot(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/showroom-reception-desk.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?white-sheer-curtains-room(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/white-bay-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtains-interior-design-light(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/grey-room-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtain-window-room-view-design-beige-cushion-light-shadow-architecture-interior-day(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/reading-nook-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dining-room-design-ideas-interior-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/marble-dining-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?sheer-white-curtains-interior-design-living-room(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/pendant-lounge-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dining-room-interior-design-1(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/dining-shutters-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-luxury-interior-design-curtains-sofa(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/luxury-lounge-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-curtains-windows-sunlight(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/long-window-sheers.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?curtains-installed-apartment-windows(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/sheer-curtains/apartment-lounge-sheers.webp [R=301,L]
+
+# Gallery: plantation shutters
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-design-ideas-image(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/timber-lounge-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?room-interior-design-view-01(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/fireplace-room-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dining-room-interior-design-with-shutter-windows(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/dining-bifold-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?kitchen-design-ideas-dark-cabinets-white-countertops-shutter-window-layout-view-angle(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/kitchen-white-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-interior-design-shutters-bed(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/arched-bedroom-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-design-ideas-modern(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/lounge-white-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-shutters-and-pictures-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/arched-window-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-interior-design-details(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/green-bedroom-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bathroom-shutters-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/bathroom-white-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?room-with-shutters-round-table-kitchen(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/open-dining-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?bedroom-interior-design-artwork-wardrobe-dresser(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/sliding-bedroom-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-interior-design-view-01(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/heritage-lounge-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?living-room-sectional-sofa-rug-table-windows-curtains(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/corner-sofa-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?shutters-window-room-interior-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/tall-white-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?window-shutter-chair-room-interior-design-view-carpet-home-style-decor(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/bedroom-chair-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?dining-room-interior-design-ideas(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/herringbone-dining-shutters.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?window-shutters-white-room-design(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/plantation-shutters/evening-white-shutters.webp [R=301,L]
+
+# Gallery: security screens
+RewriteRule ^(wp-content/uploads/2025/07/)?security-door-exterior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/white-security-door.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?screen-door-exterior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/sliding-door-screens.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?security-door-with-mesh-panels-diamond-mesh-security-door-modern-entryway-door-home-entry-mesh-door-protective-door-screen(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/white-entry-door.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?sliding-doors-patio-entry(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/patio-sliding-screens.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?security-door-brick-house-residential-security-door-entryway-mesh-door-brick-wall-entry-door-home-security-door-exterior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/silver-security-door.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?security-door(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/black-diamond-door.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?security-door-brick-wall-steel-mesh-entryway-outdoor-security-barrier-home-entry-protector-retractable-security-screen(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/black-security-door.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?sliding-door-interior-view(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/sliding-glass-doors.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?screen-door-brick-wall(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/black-mesh-door.webp [R=301,L]
+RewriteRule ^(wp-content/uploads/2025/07/)?sliding-door-screen-with-brick-exterior(-\d+x\d+)?(\.webp|/?)$ /assets/images/gallery/security-screens/brick-sliding-screen.webp [R=301,L]
+
+# Thank you
+RewriteRule ^wp-content/uploads/2025/07/welcoming-new-business-partner(-\d+x\d+)?\.jpg$ /assets/images/thank-you/friendly-business-team.webp [R=301,L]

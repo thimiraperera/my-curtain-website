@@ -21,6 +21,7 @@ In Visual Studio Code the extension "Live Server" does this: right-click `index.
 | `sitemap.xml`, `sitemap_index.xml`, `page-sitemap.xml`, `robots.txt` | For search engines |
 | `google6ce6ab30d23eab66.html` | Proves to Google Search Console that the domain is yours. Keep it. |
 | `favicon.ico` | Small icon for programs that ask for it by this name |
+| `.htaccess` | Settings for the web server: one address per page, redirects from old addresses, speed |
 
 
 ## Styles
@@ -55,8 +56,10 @@ Only the backgrounds of the top bar, header and footer use the full width.
 - **New page:** copy the folder of a similar page, change its content, title and description,
   and add its address to `page-sitemap.xml`.
 - **New gallery photo:** put the large photo in `assets/images/gallery/...` and a small one (560px wide)
-  in the `small` folder next to it. Then copy a `photo-item` block in the gallery page.
+  in the `small` folder next to it. Then copy a `photo-item` block in the gallery page: `src` is the large
+  photo (for search engines), `srcset` the small one (for the photo wall).
   Tall photos also get the class `photo-item-tall`.
+- **Renamed or removed page:** add a line to `.htaccess`, so the old address leads to the new one.
 - **New question on the home page:** copy a `faq-item` block in `index.html`. Add the question to the
   `FAQPage` part at the end of the file too, that is the text Google reads.
 - **Contact form:** a plain HTML form without a backend. The button opens the visitor's email app with the
@@ -68,6 +71,15 @@ Only the backgrounds of the top bar, header and footer use the full width.
 
 ## Going live on the real domain
 
-1. Copy all files to the main folder of the domain, or add the domain in the GitHub Pages settings.
-2. Check that a wrong address shows `404.html`. GitHub Pages does this by itself, other hosts may need a setting.
-3. Send `sitemap_index.xml` to Google Search Console.
+The best place is the web server that has the domain now (Apache). There, `.htaccess` does what WordPress did before:
+it sends `mycurtain.com.au` to `www.mycurtain.com.au` and `http` to `https`. It also sends old photo addresses to the new files.
+
+1. Make a full backup of the old site (files and database) and download it.
+2. Copy all files to a test address first, for example `test.mycurtain.com.au`, and look at every page.
+3. Move the old files out of the main folder of the domain, but keep them for a while. Then copy all files there.
+   `.htaccess` is a hidden file, so check that it is copied too.
+4. Check that `http://mycurtain.com.au/about` leads to `https://www.mycurtain.com.au/about/`,
+   and that a wrong address shows `404.html`.
+5. Send `sitemap_index.xml` to Google Search Console.
+
+GitHub Pages can use the domain too, but it does not read `.htaccess`, so the old photo addresses would be lost.
